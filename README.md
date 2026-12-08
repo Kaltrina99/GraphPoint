@@ -1,15 +1,35 @@
 # GraphPoint
 
-The provided code is a C# console application that performs the following tasks:
+GraphPoint is a .NET console application that reads named integer coordinates, plots them on a text graph, and reports every point farthest from the origin.
 
-1. **Reading Input:** It locates an input file named "input.txt" in the project directory and reads a list of points from it.
+## Requirements
 
-2. **Finding Furthest Points:** The program calculates and identifies the furthest points from the origin (0,0) and their respective quadrants.
+- .NET 10 SDK
 
-3. **Graphical Representation:** It generates a graphical representation of the points on a grid and displays it.
+## Run
 
-4. **Output:** The program saves the furthest points and their quadrant information to an output file named "output.txt."
+From the repository root:
 
-Key components of the code include functions to read points from a file, calculate distances, determine quadrants, and display a graphical representation of the points.
+```powershell
+dotnet run --project .\GraphPoint\GraphPoint.csproj
+```
 
-The code also handles exceptions and checks for the existence of the input file.
+The application reads `GraphPoint/input.txt`. Edit this file before running to provide your own points. The input file is copied beside the built application, so the program can be launched from any working directory.
+
+Each non-empty line must use this format:
+
+```text
+Name(x, y)
+```
+
+For example:
+
+```text
+Home(4, -2)
+```
+
+Coordinates must be 32-bit integers. Invalid lines are reported and skipped; if no valid points remain, the application exits with an error.
+
+## Results
+
+The console displays a scaled graph, the point or points with the greatest distance from `(0, 0)`, and each point's quadrant (or whether it lies on an axis). The same results are written to `output.txt` beside the application. Each run replaces that output file.
